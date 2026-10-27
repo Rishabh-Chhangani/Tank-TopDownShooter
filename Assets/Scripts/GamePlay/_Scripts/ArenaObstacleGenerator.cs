@@ -28,6 +28,12 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
 
     [Header("Wave Loop Integration")]
     [SerializeField] private bool regenerateOnWavePrep = false;
+    [Tooltip("Optional profiles per wave index (Wave 1 = Index 0). If empty, uses ObstacleProfile.")]
+    [SerializeField] private List<ObstacleProfileSO> waveProgressionProfiles = new List<ObstacleProfileSO>();
+
+    [Header("Debug & Gizmos")]
+    [SerializeField] private bool showGizmos = true;
+    [SerializeField] private bool showGridOccupancy = false;
 
     private GridPlacementManager _gridManager;
     private readonly List<GameObject> _spawnedInstances = new List<GameObject>();
@@ -70,6 +76,16 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
     {
         if (state == WaveManager.WaveStates.WavePrep)
         {
+            var waveManager = FindObjectOfType<WaveManager>();
+            if (waveManager != null && waveProgressionProfiles != null && waveProgressionProfiles.Count > 0)
+            {
+                int waveIdx = Mathf.Clamp(waveManager.CurrentWave - 1, 0, waveProgressionProfiles.Count - 1);
+                if (waveProgressionProfiles[waveIdx] != null)
+                {
+                    obstacleProfile = waveProgressionProfiles[waveIdx];
+                }
+            }
+
             GenerateMap();
         }
     }
@@ -429,6 +445,47 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
             T value = list[k];
             list[k] = list[n];
             list[n] = value;
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (!showGizmos)
+            return;
+
+        // Draw Arena Bounds
+        BoundsInt bounds = ResolveArenaBounds();
+        Vector3 minPos = GridToWorldPosition(new Vector2Int(bounds.xMin, bounds.yMin));
+        Vector3 maxPos = GridToWorldPosition(new Vector2Int(bounds.xMax, bounds.yMax));
+        Vector3 center = (minPos + maxPos) * 0.5f;
+        Vector3 size = new Vector3(Mathf.Abs(maxPos.x - minPos.x), Mathf.Abs(maxPos.y - minPos.y), 0.1f);
+
+        Gizmos.color = new Color(0f, 0.8f, 1f, 0.5f);
+        Gizmos.DrawWireCube(center, size);
+
+        // Draw Player Safe Zone
+        Vector2Int playerGrid = ResolvePlayerSpawnGridPos();
+        Vector3 playerPos = GridToWorldPosition(playerGrid);
+        Gizmos.color = new Color(0.2f, 1f, 0.2f, 0.6f);
+        Gizmos.DrawWireSphere(playerPos, playerSafeRadius);
+
+        // Draw Enemy Spawn Safe Zones
+        List<Vector2Int> enemySpawns = ResolveEnemySpawnGridPositions();
+        Gizmos.color = new Color(1f, 0.5f, 0f, 0.6f);
+        foreach (var spawnGrid in enemySpawns)
+        {
+            Vector3 spawnWorld = GridToWorldPosition(spawnGrid);
+            Gizmos.DrawWireSphere(spawnWorld, enemySafeRadius);
+        }
+
+        // Draw Cell Occupancy if requested and grid is initialized
+        if (showGridOccupancy && _gridManager != null)
+        {
+            foreach (var placed in _gridManager.PlacedObstacles)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawCube(GridToWorldPosition(placed.RootPosition), Vector3.one * 0.8f);
+            }
         }
     }
 }
