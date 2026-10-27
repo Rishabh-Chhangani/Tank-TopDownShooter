@@ -27,6 +27,7 @@ public class TankMovement : MonoBehaviour
 
     public float CurrentSpeed => currentSpeed;
     public float CurrentDriveDirection => currentDriveDirection;
+    public float SpeedMultiplier { get; set; } = 1f;
 
     public event Action<float> OnSpeedChange;
 
@@ -82,7 +83,7 @@ public class TankMovement : MonoBehaviour
        
         UpdateSpeed(movementVector);
         RotateTank(movementVector);
-        Vector2 velocity = (Vector2)transform.up * currentSpeed * currentDriveDirection;
+        Vector2 velocity = (Vector2)transform.up * (currentSpeed * SpeedMultiplier) * currentDriveDirection;
         velocity = ClampTankMovement(velocity);
 
         rb.velocity = velocity;
