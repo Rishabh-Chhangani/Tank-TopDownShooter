@@ -90,6 +90,13 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
         }
     }
 
+    public override void GenerateMap()
+    {
+        // For actual gameplay levels (like Lvl-1), we preserve the pre-designed Ground tilemap
+        // and generate only the obstacle layer.
+        RunProceduralGeneration();
+    }
+
     protected override void RunProceduralGeneration()
     {
         if (obstacleProfile == null)
