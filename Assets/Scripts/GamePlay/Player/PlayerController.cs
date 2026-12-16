@@ -11,8 +11,7 @@ public class PlayerController : MonoBehaviour
 
 
 
-    [SerializeField]
-    private Camera mainCamera;
+    [SerializeField]  private Camera mainCamera;
 
     
 

@@ -48,6 +48,11 @@ public class PatrolPath : MonoBehaviour
         return new PathPoint { Index = index, Position = pos };
     }
 
+    public PathPoint GetFirstPathPoint()
+    {
+        return GetNextPathPoint(-1);
+    }
+
     public PathPoint GetNextPathPoint(int index)
     {
         if (patrolPoints == null || patrolPoints.Count == 0)

@@ -10,20 +10,28 @@ public class AIPatrolPathBehaviour : AIBehaviour
     private float arriveDistance = 1f;
 
     [SerializeField]
-    private float waitTime = 0.5f;
+    private float waitTime = 0f;
 
     [Header("Smooth Steering")]
+    [Tooltip("Distance before a waypoint where steering begins blending smoothly toward the next waypoint (only when waitTime <= 0).")]
+    [SerializeField]
+    private float cornerBlendDistance = 2.0f;
+
     [Tooltip("Heading error (degrees) within which steering snaps to zero to avoid wobble.")]
     [SerializeField]
     private float angleDeadzone = 2f;
 
     [Tooltip("Heading error (degrees) at which full turn rate is applied.")]
     [SerializeField]
-    private float smoothTurnAngle = 30f;
+    private float smoothTurnAngle = 35f;
+
+    [Tooltip("How quickly steering input ramps up/down for smooth direction transitions.")]
+    [SerializeField]
+    private float turnSmoothingSpeed = 6f;
 
     [Tooltip("Heading error (degrees) above which the tank pivots in place before driving forward.")]
     [SerializeField]
-    private float pivotAngleThreshold = 60f;
+    private float pivotAngleThreshold = 110f;
 
     [Range(0f, 1f)]
     [SerializeField]
@@ -33,6 +41,7 @@ public class AIPatrolPathBehaviour : AIBehaviour
     private bool isWaiting = false;
 
     private float currentWaitTimer = 0f;
+    private float currentTurnInput = 0f;
 
     [SerializeField]
     private Vector2 currentPatrolTarget = Vector2.zero;
@@ -65,11 +74,18 @@ public class AIPatrolPathBehaviour : AIBehaviour
 
         if (!isInitialized)
         {
-            InitializePatrolTarget(currentPos, tankForward);
+            InitializePatrolTarget();
+        }
+
+        if (currentIndex < 0)
+        {
+            tank.HandleTankMovement(Vector2.zero);
+            return;
         }
 
         if (isWaiting)
         {
+            currentTurnInput = 0f;
             tank.HandleTankMovement(Vector2.zero);
             currentWaitTimer -= Time.deltaTime;
             if (currentWaitTimer <= 0f)
@@ -81,22 +97,47 @@ public class AIPatrolPathBehaviour : AIBehaviour
         }
 
         float sqrArriveDistance = arriveDistance * arriveDistance;
-        if ((currentPos - currentPatrolTarget).sqrMagnitude <= sqrArriveDistance)
+        float sqrDistanceToTarget = (currentPos - currentPatrolTarget).sqrMagnitude;
+        if (sqrDistanceToTarget <= sqrArriveDistance)
         {
             if (waitTime > 0f)
             {
+                currentTurnInput = 0f;
                 tank.HandleTankMovement(Vector2.zero);
                 isWaiting = true;
                 currentWaitTimer = waitTime;
                 return;
             }
 
-            AdvanceToNextWaypoint();
+            int advanceCount = 0;
+            while (sqrDistanceToTarget <= sqrArriveDistance && advanceCount < patrolPath.Length)
+            {
+                AdvanceToNextWaypoint();
+                sqrDistanceToTarget = (currentPos - currentPatrolTarget).sqrMagnitude;
+                advanceCount++;
+            }
         }
 
-        Vector2 directionToGo = currentPatrolTarget - currentPos;
+        Vector2 steerTarget = currentPatrolTarget;
+        if (waitTime <= 0f && cornerBlendDistance > arriveDistance)
+        {
+            float distanceToTarget = Mathf.Sqrt(sqrDistanceToTarget);
+            if (distanceToTarget < cornerBlendDistance)
+            {
+                PatrolPath.PathPoint nextPoint = patrolPath.GetNextPathPoint(currentIndex);
+                if (nextPoint.Index >= 0)
+                {
+                    float blendT = 1f - Mathf.Clamp01(
+                        (distanceToTarget - arriveDistance) / (cornerBlendDistance - arriveDistance));
+                    steerTarget = Vector2.Lerp(currentPatrolTarget, nextPoint.Position, blendT * 0.5f);
+                }
+            }
+        }
+
+        Vector2 directionToGo = steerTarget - currentPos;
         if (directionToGo.sqrMagnitude <= 0.001f)
         {
+            currentTurnInput = 0f;
             tank.HandleTankMovement(Vector2.zero);
             return;
         }
@@ -106,44 +147,28 @@ public class AIPatrolPathBehaviour : AIBehaviour
         float signedAngle = Vector2.SignedAngle(tankForward, directionToGo);
         float absAngle = Mathf.Abs(signedAngle);
 
-        float turnInput = absAngle <= angleDeadzone
+        float targetTurnInput = absAngle <= angleDeadzone
             ? 0f
             : Mathf.Clamp(-signedAngle / Mathf.Max(1f, smoothTurnAngle), -1f, 1f);
+
+        currentTurnInput = Mathf.MoveTowards(
+            currentTurnInput,
+            targetTurnInput,
+            Mathf.Max(0.1f, turnSmoothingSpeed) * Time.deltaTime);
 
         float forwardInput = absAngle >= pivotAngleThreshold
             ? 0f
             : Mathf.Lerp(1f, minTurnThrottle, absAngle / Mathf.Max(1f, pivotAngleThreshold));
 
-        tank.HandleTankMovement(new Vector2(turnInput, forwardInput));
+        tank.HandleTankMovement(new Vector2(currentTurnInput, forwardInput));
     }
 
-    private void InitializePatrolTarget(Vector2 currentPos, Vector2 tankForward)
+    private void InitializePatrolTarget()
     {
-        PatrolPath.PathPoint closest = patrolPath.GetClosestPathPoint(currentPos);
-        PatrolPath.PathPoint chosen = closest;
-
-        if (closest.Index >= 0)
-        {
-            PatrolPath.PathPoint next = patrolPath.GetNextPathPoint(closest.Index);
-            Vector2 toClosest = closest.Position - currentPos;
-            Vector2 toNext = next.Position - currentPos;
-
-            bool alreadyAtClosest = toClosest.sqrMagnitude <= arriveDistance * arriveDistance;
-            bool closestBehindNextAhead =
-                toClosest.sqrMagnitude > 0.001f &&
-                toNext.sqrMagnitude > 0.001f &&
-                Vector2.Dot(tankForward, toClosest.normalized) < 0f &&
-                Vector2.Dot(tankForward, toNext.normalized) > 0f;
-
-            if ((alreadyAtClosest || closestBehindNextAhead) && next.Index >= 0)
-            {
-                chosen = next;
-            }
-        }
-
-        currentIndex = chosen.Index;
-        currentPatrolTarget = chosen.Position;
-        isInitialized = true;
+        PatrolPath.PathPoint firstPoint = patrolPath.GetFirstPathPoint();
+        currentIndex = firstPoint.Index;
+        currentPatrolTarget = firstPoint.Position;
+        isInitialized = currentIndex >= 0;
     }
 
     private void AdvanceToNextWaypoint()

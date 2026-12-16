@@ -175,7 +175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patrolPath: {fileID: 166882049}
   arriveDistance: 1
-  waitTime: 0.5
+  waitTime: 0
   isWaiting: 0
   currentPatrolTarget: {x: 0, y: 0}
 --- !u!114 &8692281058829721814
