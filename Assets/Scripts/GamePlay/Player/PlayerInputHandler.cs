@@ -2,22 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-
 public class PlayerInputHandler : MonoBehaviour
 {
-    
-
     public Vector2 MoveInput { get; private set; }
     public Vector2 LookInput { get; private set; }
     
     public event Action FirePerformed;
     public event Action ReloadPerformed;
     public event Action PausePerformed;
-
-
-
- 
 
     public void OnMove(InputValue value)
     {

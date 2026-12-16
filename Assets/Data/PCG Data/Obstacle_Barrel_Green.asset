@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66dcb4b68d3a4ef489dd8304166ab6ea, type: 3}
+  m_Name: Obstacle_Barrel_Green
+  m_EditorClassIdentifier: 
+  obstacleName: Barrel (Green)
+  prefab: {fileID: 8663160127085496844, guid: 37531b38d5e40dc4abf0d10d6f7a4b70, type: 3}
+  category: 3
+  footprintSize: {x: 1, y: 1}
+  clearanceBuffer: 2
+  typeRepulsionRadius: 4
+  spawnWeight: 0.8

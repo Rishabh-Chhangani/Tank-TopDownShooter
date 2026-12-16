@@ -26,6 +26,10 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
     [SerializeField] private bool useRandomSeed = true;
     [SerializeField] private int seed = 0;
 
+    [Header("Runtime Auto-Generation")]
+    [Tooltip("If true, automatically generates obstacles on game start if no obstacles are pre-placed.")]
+    [SerializeField] private bool generateOnStart = true;
+
     [Header("Wave Loop Integration")]
     [SerializeField] private bool regenerateOnWavePrep = false;
     [Tooltip("Optional profiles per wave index (Wave 1 = Index 0). If empty, uses ObstacleProfile.")]
@@ -48,7 +52,7 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
     public GridPlacementManager GridManager => _gridManager;
     public IReadOnlyList<GameObject> SpawnedInstances => _spawnedInstances;
 
-    private void Start()
+    private void Awake()
     {
         if (regenerateOnWavePrep)
         {
@@ -56,6 +60,18 @@ public class ArenaObstacleGenerator : AbstractMapGenerator
             if (waveManager != null)
             {
                 waveManager.OnStateChanged += HandleWaveStateChanged;
+            }
+        }
+    }
+
+    private void Start()
+    {
+        if (generateOnStart)
+        {
+            EnsureObstacleContainer();
+            if (obstacleContainer.childCount == 0)
+            {
+                GenerateMap();
             }
         }
     }

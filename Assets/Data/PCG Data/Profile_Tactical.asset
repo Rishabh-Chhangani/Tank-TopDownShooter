@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   profileName: Tactical Battlefiled
   targetObstacleCount: {x: 14, y: 20}
-  formationChance: 0.5
+  formationChance: 1
   allowedObstacles:
   - {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
   allowedFormations:

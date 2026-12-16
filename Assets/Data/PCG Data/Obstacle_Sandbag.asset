@@ -16,6 +16,6 @@ MonoBehaviour:
   prefab: {fileID: 6453314301610082902, guid: fb8ba14cc57729e44a218425e2f4dd26, type: 3}
   category: 1
   footprintSize: {x: 1, y: 1}
-  clearanceBuffer: 2
-  typeRepulsionRadius: 4
-  spawnWeight: 1.5
+  clearanceBuffer: 3
+  typeRepulsionRadius: 1
+  spawnWeight: 10
