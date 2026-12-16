@@ -87,7 +87,8 @@ public class WeaponTurret : MonoBehaviour
                     bullet.transform.position = barrel.position;
                     bullet.transform.rotation = barrel.rotation;
 
-                    bullet.GetComponent<Bullet>().Initialize();
+                    GameObject owner = tankController != null ? tankController.gameObject : transform.root.gameObject;
+                    bullet.GetComponent<Bullet>().Initialize(owner);
 
                     if (tankColliders != null)
                     {

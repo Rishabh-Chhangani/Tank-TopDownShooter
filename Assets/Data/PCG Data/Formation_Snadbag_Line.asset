@@ -13,12 +13,6 @@ MonoBehaviour:
   m_Name: Formation_Snadbag_Line
   m_EditorClassIdentifier: 
   formationName: Sandbag L-wall
-  elements:
-  - relativeOffset: {x: 0, y: 0}
-    obstacle: {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
-  - relativeOffset: {x: 1, y: 0}
-    obstacle: {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
-  - relativeOffset: {x: 0, y: 1}
-    obstacle: {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
+  elements: []
   clearanceBuffer: 2
   spawnWeight: 1

@@ -16,6 +16,6 @@ MonoBehaviour:
   targetObstacleCount: {x: 14, y: 20}
   formationChance: 1
   allowedObstacles:
-  - {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
-  allowedFormations:
-  - {fileID: 11400000, guid: 819e0562182312f47a1d0de972a37f6e, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  allowedFormations: []
