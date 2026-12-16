@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Profile_Open_field
   m_EditorClassIdentifier: 
   profileName: Open Field
-  targetObstacleCount: {x: 6, y: 10}
-  formationChance: 0.2
+  targetObstacleCount: {x: 16, y: 24}
+  formationChance: 0.25
   allowedObstacles:
   - {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
+  - {fileID: 11400000, guid: 54f49a62184a2724a93b10bca5216c2d, type: 2}
+  - {fileID: 11400000, guid: 4aa38354a44c9c9489338cf10eed37ee, type: 2}
+  - {fileID: 11400000, guid: de666bb4bc649f94a9c4e2ae6b424653, type: 2}
   allowedFormations:
   - {fileID: 11400000, guid: 819e0562182312f47a1d0de972a37f6e, type: 2}

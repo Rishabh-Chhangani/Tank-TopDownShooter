@@ -55,9 +55,16 @@ public class PatrolPath : MonoBehaviour
             return new PathPoint { Index = -1, Position = Vector2.zero };
         }
 
-        var newIndex = (index + 1) % patrolPoints.Count;
-        Vector2 pos = patrolPoints[newIndex] != null ? (Vector2)patrolPoints[newIndex].position : Vector2.zero;
-        return new PathPoint { Index = newIndex, Position = pos };
+        for (int step = 1; step <= patrolPoints.Count; step++)
+        {
+            int newIndex = (index + step) % patrolPoints.Count;
+            if (patrolPoints[newIndex] != null)
+            {
+                return new PathPoint { Index = newIndex, Position = patrolPoints[newIndex].position };
+            }
+        }
+
+        return new PathPoint { Index = -1, Position = Vector2.zero };
     }
     private void OnDrawGizmos()
     {

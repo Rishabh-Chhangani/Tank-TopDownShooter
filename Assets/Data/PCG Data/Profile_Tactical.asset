@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 535ccaa1bf2f4ac6b3975abc25cdcad5, type: 3}
   m_Name: Profile_Tactical
   m_EditorClassIdentifier: 
-  profileName: Tactical Battlefiled
-  targetObstacleCount: {x: 14, y: 20}
-  formationChance: 1
+  profileName: Tactical Battlefield
+  targetObstacleCount: {x: 28, y: 38}
+  formationChance: 0.4
   allowedObstacles:
-  - {fileID: 0}
-  - {fileID: 0}
-  allowedFormations: []
+  - {fileID: 11400000, guid: 1c586458946a022428423db06ac4fabc, type: 2}
+  - {fileID: 11400000, guid: 54f49a62184a2724a93b10bca5216c2d, type: 2}
+  - {fileID: 11400000, guid: 4aa38354a44c9c9489338cf10eed37ee, type: 2}
+  - {fileID: 11400000, guid: de666bb4bc649f94a9c4e2ae6b424653, type: 2}
+  allowedFormations:
+  - {fileID: 11400000, guid: 819e0562182312f47a1d0de972a37f6e, type: 2}
+  - {fileID: 11400000, guid: cf53b29581e979e4484d40f32e56c060, type: 2}

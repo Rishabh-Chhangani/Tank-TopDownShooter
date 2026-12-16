@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66dcb4b68d3a4ef489dd8304166ab6ea, type: 3}
   m_Name: Obstacle_Crate_Wood
   m_EditorClassIdentifier: 
-  obstacleName: New Obstacle
-  prefab: {fileID: 0}
+  obstacleName: Wood Crate
+  prefab: {fileID: 2942212665838342889, guid: 6f953bdc4c09326499515d571685f55f, type: 3}
   category: 0
   footprintSize: {x: 1, y: 1}
   clearanceBuffer: 2
   typeRepulsionRadius: 4
-  spawnWeight: 1
+  spawnWeight: 2
