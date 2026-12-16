@@ -1479,6 +1479,10 @@ PrefabInstance:
       propertyPath: patrolPoints.Array.data[13]
       value: 
       objectReference: {fileID: 18778987}
+    - target: {fileID: 1923544000, guid: fd8159754126b9e45919720ea81255f8, type: 3}
+      propertyPath: cornerBlendDistance
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2154926850919848622, guid: fd8159754126b9e45919720ea81255f8, type: 3}
       propertyPath: entityToDestroy
       value: 
