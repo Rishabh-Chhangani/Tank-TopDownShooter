@@ -16,6 +16,9 @@ public class Bullet : MonoBehaviour
 
     private Vector2 startPosition;
     private float maxDistanceSqr = 0f;
+    private float elapsedTime = 0f;
+    private float falloffStartTime = 0f;
+    private bool hasPassedMaxDistance = false;
     private GameObject ownerRoot;
 
     public event Action OnHit;
@@ -32,10 +35,24 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
-        if (((Vector2)transform.position - startPosition).sqrMagnitude >= maxDistanceSqr)
+        elapsedTime += Time.deltaTime;
+
+        if (!hasPassedMaxDistance && ((Vector2)transform.position - startPosition).sqrMagnitude >= maxDistanceSqr)
         {
-            DisableBullet();
+            hasPassedMaxDistance = true;
+            falloffStartTime = elapsedTime;
         }
+
+        if (bulletData != null && bulletData.LifeTime > 0f && elapsedTime >= bulletData.LifeTime)
+        {
+            ExplodeAndDisable();
+        }
+    }
+
+    private void ExplodeAndDisable()
+    {
+        OnHit?.Invoke();
+        DisableBullet();
     }
 
     private void DisableBullet()
@@ -53,6 +70,9 @@ public class Bullet : MonoBehaviour
     {
         ownerRoot = owner;
         startPosition = transform.position;
+        elapsedTime = 0f;
+        falloffStartTime = 0f;
+        hasPassedMaxDistance = false;
         maxDistanceSqr = bulletData != null ? bulletData.MaxDistance * bulletData.MaxDistance : 0f;
         rb2d.velocity = transform.up * (bulletData != null ? bulletData.Speed : 0f);
 
@@ -61,6 +81,28 @@ public class Bullet : MonoBehaviour
             trailRenderer.Clear();
             trailRenderer.emitting = true;
         }
+    }
+
+    private int CalculateDamage()
+    {
+        if (bulletData == null || bulletData.Damage <= 0)
+            return 0;
+
+        if (!hasPassedMaxDistance)
+            return bulletData.Damage;
+
+        float multiplier;
+        if (bulletData.LifeTime <= falloffStartTime)
+        {
+            multiplier = bulletData.MinDamageMultiplier;
+        }
+        else
+        {
+            float t = Mathf.Clamp01((elapsedTime - falloffStartTime) / (bulletData.LifeTime - falloffStartTime));
+            multiplier = Mathf.Lerp(1f, bulletData.MinDamageMultiplier, t);
+        }
+
+        return Mathf.Max(1, Mathf.RoundToInt(bulletData.Damage * multiplier));
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -72,11 +114,10 @@ public class Bullet : MonoBehaviour
             return;
 
         Damageable damageable = collision.gameObject.GetComponent<Damageable>();
-        OnHit?.Invoke();
         if (damageable != null && bulletData != null)
         {
-            damageable.TakeDamage(bulletData.Damage);
+            damageable.TakeDamage(CalculateDamage());
         }
-        DisableBullet();
+        ExplodeAndDisable();
     }
 }

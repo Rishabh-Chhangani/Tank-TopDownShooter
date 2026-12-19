@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: DefaultBuletData
   m_EditorClassIdentifier: 
   speed: 10
-  damage: 10
-  maxDistance: 100
+  damage: 12
+  maxDistance: 15
+  lifeTime: 3
+  minDamageMultiplier: 0.25
