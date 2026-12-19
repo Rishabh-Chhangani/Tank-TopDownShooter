@@ -2088,6 +2088,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1173928806326981952, guid: f46759e36a19cca44a9cc43a6415e303, type: 3}
   m_PrefabInstance: {fileID: 722895208}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &722917615 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2435063207400556626, guid: 8e4b16b723df7d3499a271cde60ad248, type: 3}
+  m_PrefabInstance: {fileID: 2435063206664155571}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &747067015 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1173928806326981952, guid: f46759e36a19cca44a9cc43a6415e303, type: 3}
@@ -2410,6 +2415,7 @@ GameObject:
   - component: {fileID: 806181321}
   - component: {fileID: 806181320}
   - component: {fileID: 806181322}
+  - component: {fileID: 806181323}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: MainCamera
@@ -2487,6 +2493,26 @@ MonoBehaviour:
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
+--- !u!114 &806181323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806181319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b22d661229464d043a59167726b4831e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confiner2D: {fileID: 0}
+  confinerCollider: {fileID: 0}
+  groundTilemapOverride: {fileID: 0}
+  groundObjectName: Ground
+  fallbackConfinerObjectName: CameraConfiner2D
+  refreshOnStart: 1
+  refreshOnSceneLoaded: 1
+  padding: {x: 0, y: 0}
 --- !u!1 &859302653
 GameObject:
   m_ObjectHideFlags: 0
@@ -3535,10 +3561,10 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054309838}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -17543,5 +17569,9 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 6820366859296001996, guid: 8e4b16b723df7d3499a271cde60ad248, type: 3}
+      propertyPath: entityToDestroy
+      value: 
+      objectReference: {fileID: 722917615}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8e4b16b723df7d3499a271cde60ad248, type: 3}
