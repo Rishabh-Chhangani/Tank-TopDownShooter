@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -49,6 +48,12 @@ public class GameManager : MonoBehaviour
             {
                 damageable.CurrentHealth = saveSystem.LoadedData.PlayerHealth;
             }
+
+            var ammoInventory = player.GetComponentInChildren<AmmoInventory>();
+            if (ammoInventory != null && saveSystem.LoadedData.WeaponReserves.Count > 0)
+            {
+                ammoInventory.ImportReserves(saveSystem.LoadedData.WeaponReserves);
+            }
         }
     }
 
@@ -71,7 +76,12 @@ public class GameManager : MonoBehaviour
             var damageable = player.GetComponentInChildren<Damageable>();
             if (damageable != null)
             {
-                saveSystem.SaveData(SceneManager.GetActiveScene().buildIndex + 1, damageable.CurrentHealth);
+                var ammoInventory = player.GetComponentInChildren<AmmoInventory>();
+                Dictionary<WeaponCategory, int> reserves = ammoInventory != null
+                    ? ammoInventory.ExportReserves()
+                    : null;
+
+                saveSystem.SaveData(SceneManager.GetActiveScene().buildIndex + 1, damageable.CurrentHealth, reserves);
             }
         }
     }

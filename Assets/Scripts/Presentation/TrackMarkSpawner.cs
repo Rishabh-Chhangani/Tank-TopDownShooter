@@ -25,7 +25,7 @@ public class TrackMarkSpawner : MonoBehaviour
     {
         lastPosition = transform.position;
         trackDistanceSqr = trackDistance * trackDistance;
-        objectPool.Initialize(trackMarkPrefab, objectPoolSize);
+        objectPool.Initialize(trackMarkPrefab, objectPoolSize, objectPoolSize, recycleActiveWhenFull: true);
     }
 
     private void Update()
@@ -34,6 +34,9 @@ public class TrackMarkSpawner : MonoBehaviour
         {
             lastPosition = transform.position;
             var tracks = objectPool.CreateObject();
+            if (tracks == null)
+                return;
+
             tracks.transform.position = transform.position;
             tracks.transform.rotation = transform.rotation;
         }

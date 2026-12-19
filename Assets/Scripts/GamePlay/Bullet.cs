@@ -66,8 +66,13 @@ public class Bullet : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    public void Initialize(GameObject owner = null)
+    public void Initialize(GameObject owner = null, BulletData overrideData = null)
     {
+        if (overrideData != null)
+        {
+            bulletData = overrideData;
+        }
+
         ownerRoot = owner;
         startPosition = transform.position;
         elapsedTime = 0f;
@@ -113,7 +118,7 @@ public class Bullet : MonoBehaviour
         if (ownerRoot != null && (collision.gameObject == ownerRoot || collision.transform.IsChildOf(ownerRoot.transform)))
             return;
 
-        Damageable damageable = collision.gameObject.GetComponent<Damageable>();
+        Damageable damageable = collision.gameObject.GetComponentInParent<Damageable>();
         if (damageable != null && bulletData != null)
         {
             damageable.TakeDamage(CalculateDamage());
