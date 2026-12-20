@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1694ef897fee6748b5be0ff50dc676c, type: 3}
+  m_Name: Machine Gun Data
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 4805490697477657816, guid: d6d473b9689b5aa44807ea9b54b6c472, type: 3}
+  bulletData: {fileID: 11400000, guid: faa1e2bf9543fca46989caefeb1da4bd, type: 2}
+  weaponCategory: 1
+  fireRate: 10
+  magazineSize: 30
+  startingReserveAmmo: 100
+  reloadTime: 0.1
+  infiniteReserve: 1
+  automaticFiring: 1
+  simultaneousBarrels: 0

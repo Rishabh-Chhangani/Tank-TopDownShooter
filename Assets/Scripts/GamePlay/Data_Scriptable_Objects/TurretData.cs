@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public enum WeaponCategory
 {
@@ -19,8 +18,8 @@ public class TurretData : ScriptableObject
     [SerializeField] private WeaponCategory weaponCategory = WeaponCategory.LightCannon;
 
     [Header("Firing & Ammunition")]
-    [FormerlySerializedAs("reloadDelay")]
-    [SerializeField, Min(0.01f)] private float fireRate = 0.5f;
+    [Tooltip("Shots per second (higher = faster).")]
+    [SerializeField, Min(0.01f)] private float fireRate = 2.5f;
     [SerializeField, Min(1)] private int magazineSize = 10;
     [SerializeField, Min(0)] private int startingReserveAmmo = 30;
     [SerializeField, Min(0f)] private float reloadTime = 1.5f;
@@ -34,7 +33,8 @@ public class TurretData : ScriptableObject
     public BulletData BulletData => bulletData;
     public WeaponCategory WeaponCategory => weaponCategory;
     public float FireRate => fireRate;
-    public float ReloadDelay => fireRate;
+    public float FireInterval => fireRate > 0f ? 1f / fireRate : 0f;
+    public float ReloadDelay => FireInterval;
     public int MagazineSize => magazineSize;
     public int StartingReserveAmmo => startingReserveAmmo;
     public float ReloadTime => reloadTime;

@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 3191135473193572950}
   - component: {fileID: 7939099643312529834}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: Static Patrol Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

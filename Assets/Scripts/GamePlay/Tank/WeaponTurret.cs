@@ -187,7 +187,7 @@ public class WeaponTurret : MonoBehaviour
             OnBarrelFired?.Invoke(barrel);
         }
 
-        fireCooldownTimer = turretData.FireRate;
+        fireCooldownTimer = turretData.FireInterval;
         OnShoot?.Invoke();
         NotifyAmmoChanged();
 
